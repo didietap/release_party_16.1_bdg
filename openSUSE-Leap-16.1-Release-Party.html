@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Take the Leap 16.1: Yang Baru &amp; Mode Immutable</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css" />
+<style>
+  :root {
+    --green: #73BA25;
+    --green-dark: #5c991b;
+    --ink: #173F4F;
+    --ink-soft: #2e5b6b;
+    --teal: #35B9AB;
+    --paper: #ffffff;
+    --paper-tint: #f2f8e9;
+  }
+  .reveal {
+    font-family: "Segoe UI", "Noto Sans", "Ubuntu", "Cantarell", system-ui, sans-serif;
+    color: var(--ink);
+    font-size: 30px;
+  }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin: 0 0 0.3em 0;
+  }
+  .reveal h1 { color: var(--ink); font-size: 1.9em; }
+  .reveal h2 { color: var(--green-dark); font-size: 1.3em; }
+  .reveal h3 { color: var(--green-dark); font-size: 1.0em; font-weight: 700; }
+  .reveal strong { color: var(--green-dark); }
+  .reveal a { color: var(--green-dark); }
+
+  .id {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.82em;
+    line-height: 1.25;
+  }
+  .reveal ul { display: block; }
+  .reveal li { margin: 0.28em 0; line-height: 1.22; }
+  .reveal li > .id {
+    display: block;
+    margin-left: 1.3em;
+    margin-top: 0.06em;
+  }
+
+  .reveal .greenbar {
+    height: 6px;
+    width: 140px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--teal) 100%);
+    border-radius: 3px;
+    margin: 0.4em auto 0.6em;
+  }
+  .reveal .section {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 0.9em 1.1em;
+  }
+
+  table { font-size: 0.55em; margin: 0.2em 0; border-collapse: collapse; }
+  th { background: var(--green); color: #fff; }
+  th, td { padding: 0.25em 0.6em; border-bottom: 1px solid #d8e6c3; text-align: left; }
+  tr:nth-child(even) td { background: var(--paper-tint); }
+
+  .reveal .slides > section { text-align: left; }
+  .reveal .slides > section.title-slide { color: #fff; text-align: center; }
+  .title-slide h1, .title-slide h2, .title-slide h3, .title-slide .id { color: #fff; }
+  .title-slide h1 { font-size: 2.2em; }
+  .title-slide h2 { font-size: 1.1em; color: #eaf5d8; }
+  .title-slide h3 { font-size: 0.9em; color: #d9ead8; }
+  .title-slide .id { color: #dff0cb; }
+  .title-slide .eventline { font-size: 0.8em; opacity: 0.92; margin-top: 0.8em; }
+
+  .badge {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.1em 0.55em;
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+  .two-col { display: flex; gap: 1.2em; }
+  .two-col > div { flex: 1; }
+  .kicker {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.55em;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 0.4em;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. Title -->
+    <section class="title-slide" data-background="linear-gradient(135deg, #173F4F 0%, #1d5b46 55%, #2f7a3a 100%)">
+      <h1>Take the Leap 16.1</h1>
+      <h2>Yang Baru &amp; Mode Immutable</h2>
+      <div class="greenbar" style="background: #73BA25;"></div>
+      <h3>What's New &amp; the New Immutable Mode</h3>
+      <p class="eventline">Garuda Spark Innovation Hub Bandung &nbsp;·&nbsp; Dec 5, 2026 &nbsp;·&nbsp; 01.00PM - 05.00PM (GMT +7)<br/><span class="id">KLuB, openSUSE-ID</span></p>
+      <p style="margin-top:0.55em;"><strong style="color:#fff;">Didiet Agus Pambudiono</strong><br/><span class="id" style="color:#dff0cb;">SRE / DevOps Engineer</span></p>
+    </section>
+
+    <!-- 2. Welcome -->
+    <section>
+      <span class="kicker">Welcome</span>
+      <h2>Selamat Datang · Welcome</h2>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <p>Apa itu openSUSE Leap 16.1, apa yang baru, dan kenapa kita merayakannya.</p>
+      <p class="id">What openSUSE Leap 16.1 is, what's new, and why we're celebrating.</p>
+    </section>
+
+    <!-- 3. About Me -->
+    <section>
+      <span class="kicker">Presenter</span>
+      <h2>Tentang Saya · About Me</h2>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <p style="margin:0.1em 0;"><strong>Didiet Agus Pambudiono</strong> <span class="id">— SRE / DevOps Engineer</span></p>
+      <ul style="margin-top:0.4em;">
+        <li><strong>Kerja / Work:</strong> Vibe Coder Full Stack &amp; DevSecOps Engineer @ Friendsure.tech</li>
+        <li><strong>Daily driver:</strong> openSUSE Tumbleweed</li>
+        <li><strong>Homelab IaC:</strong> Proxmox + Terraform + Ansible</li>
+        <li><strong>Platform &amp; Monitoring:</strong> Kubernetes, GitLab CI, Prometheus</li>
+        <li><strong>Container:</strong> Podman, Buildah, Docker</li>
+      </ul>
+    </section>
+
+    <!-- 4. Agenda -->
+    <section>
+      <span class="kicker">Agenda</span>
+      <h2>Rundown Acara · Agenda</h2>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <div class="two-col">
+        <ul>
+          <li>Apa itu openSUSE &amp; Komunitas <span class="id">What is openSUSE &amp; Community</span></li>
+          <li>Memilih Distro: Leap vs Tumbleweed <span class="id">Choosing a Distro: Leap vs Tumbleweed</span></li>
+          <li>Leap 16.1 Sekilas &amp; Mode Immutable <span class="id">Leap 16.1 at a Glance &amp; Immutable Mode</span></li>
+          <li>Desktop, Server &amp; Pembaruan Paket <span class="id">Desktop, Server &amp; Package Updates</span></li>
+        </ul>
+        <ul>
+          <li>Siklus Hidup, Arsitektur &amp; Instalasi <span class="id">Lifecycle, Architectures &amp; Install</span></li>
+          <li>Migrasi dari Leap 16.0 <span class="id">Upgrading from Leap 16.0</span></li>
+          <li>Ikut Berkontribusi <span class="id">Get Involved</span></li>
+          <li>Install Fest &amp; Tanya Jawab <span class="id">Install Fest &amp; Q&amp;A</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. What is openSUSE -->
+    <section>
+      <span class="kicker">Pengantar · Introduction</span>
+      <h2>Apa itu openSUSE?</h2>
+      <h3>What is openSUSE?</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Proyek open source global</strong> yang dikembangkan komunitas, didukung SUSE. <span class="id">A global community-driven open-source project, backed by SUSE.</span></li>
+        <li>Dimulai dari <strong>SUSE Linux</strong> (1990-an); proyek openSUSE dimulai 2005. <span class="id">Started from SUSE Linux (1990s); the openSUSE project began in 2005.</span></li>
+        <li>Filosofi kebebasan, transparansi, &amp; kolaborasi untuk desktop, server, dev, dan container. <span class="id">Freedom, transparency, and open collaboration for desktops, servers, dev, and containers.</span></li>
+      </ul>
+      <p style="margin-top:0.35em;">Keluarga distribusi · <span class="id">distribution family</span>:</p>
+      <p>
+        <span class="badge">Tumbleweed</span> rolling &nbsp;
+        <span class="badge">Leap</span> stabil &nbsp;
+        <span class="badge">Slowroll</span> &nbsp;
+        <span class="badge">MicroOS / Aeon</span> immutable
+      </p>
+    </section>
+
+    <!-- 6. openSUSE Indonesia -->
+    <section>
+      <span class="kicker">Komunitas · Community</span>
+      <h2>Komunitas openSUSE Indonesia</h2>
+      <h3>opensuse.id · the Indonesian openSUSE community</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li>Komunitas openSUSE Indonesia (<strong>openSUSE-ID</strong>) mulai dibentuk 2007. <span class="id">The Indonesian openSUSE community (openSUSE-ID) started in 2007.</span></li>
+        <li>Dijalankan oleh <strong>sukarelawan</strong> untuk pengguna openSUSE di seluruh Indonesia. <span class="id">Run by volunteers for openSUSE users across Indonesia.</span></li>
+        <li>Situs &amp; kanal: <strong>opensuse.id</strong>, media sosial (<a href="https://www.facebook.com/groups/opensuse.indonesia">https://www.facebook.com/groups/opensuse.indonesia</a>), dan grup Telegram (<a href="https://t.me/openSUSE_ID">https://t.me/openSUSE_ID</a>). <span class="id">Site &amp; channels: opensuse.id, social media (<a href="https://www.facebook.com/groups/opensuse.indonesia">https://www.facebook.com/groups/opensuse.indonesia</a>), and Telegram group (<a href="https://t.me/openSUSE_ID">https://t.me/openSUSE_ID</a>).</span></li>
+        <li>Terbuka untuk siapa saja — <strong>pengguna baru sangat disambut</strong>. <span class="id">Open to everyone — newcomers are very welcome.</span></li>
+      </ul>
+    </section>
+
+    <!-- 7. What have we done -->
+    <section>
+      <span class="kicker">Perjalanan · Journey</span>
+      <h2>Apa yang sudah kami lakukan?</h2>
+      <h3>What have we done?</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li>Menggelar <strong>openSUSE.Asia Summit</strong>: Yogyakarta 2016, Bali 2019, Yogyakarta 2026. <span class="id">Hosted openSUSE.Asia Summit: Yogyakarta 2016, Bali 2019, Yogyakarta 2026.</span></li>
+        <li>Meetup, workshop, dan <strong>install fest</strong> di berbagai kota. <span class="id">Meetups, workshops, and install fests in various cities.</span></li>
+        <li><strong>Terjemahan, dokumentasi, paket (OBS)</strong>, dan laporan bug. <span class="id">Translations, documentation, packages (OBS), and bug reports.</span></li>
+        <li>Mendampingi pengguna baru beralih ke perangkat lunak bebas. <span class="id">Helping newcomers move to free and open-source software.</span></li>
+      </ul>
+    </section>
+
+    <!-- 8. Selecting a Linux Distro -->
+    <section>
+      <span class="kicker">Pemilihan · Choosing</span>
+      <h2>Memilih Distro Linux</h2>
+      <h3>Selecting a Linux Distro</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Stabilitas vs fitur terbaru</strong> — seberapa sering sistem berubah? <span class="id">Stability vs latest features — how often should the system change?</span></li>
+        <li><strong>Siklus dukungan</strong> &amp; pembaruan keamanan. <span class="id">Support lifecycle and security updates.</span></li>
+        <li>Kemudahan instalasi, dokumentasi, dan <strong>ekosistem paket</strong>. <span class="id">Ease of installation, documentation, and package ecosystem.</span></li>
+        <li>Kebutuhan: desktop, server, pengembang, atau host container. <span class="id">Needs: desktop, server, developer, or container host.</span></li>
+      </ul>
+    </section>
+
+    <!-- 9. openSUSE Leap -->
+    <section>
+      <span class="kicker">Pilihan · Option</span>
+      <h2>openSUSE Leap</h2>
+      <h3>Stabil &amp; andal · stable &amp; dependable</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Hibrida:</strong> sumber <strong>SUSE Linux Enterprise (SLE)</strong> + kontribusi komunitas. <span class="id">Hybrid: SUSE Linux Enterprise (SLE) sources + community contributions.</span></li>
+        <li>Stabilitas kelas enterprise dengan kebebasan komunitas — ideal untuk desktop, dev, &amp; server. <span class="id">Enterprise-grade stability with community freedom — ideal for desktops, dev, &amp; servers.</span></li>
+        <li><strong>Dukungan diperpanjang 24 bulan</strong> dengan pembaruan maintenance. <span class="id">Extended 24-month support with maintenance updates.</span></li>
+        <li><strong>Leap 16.1</strong> — rilis terbaru (GA 3 November 2026). <span class="id">Leap 16.1 — the latest release (GA November 3, 2026).</span></li>
+      </ul>
+    </section>
+
+    <!-- 10. openSUSE Tumbleweed -->
+    <section>
+      <span class="kicker">Pilihan · Option</span>
+      <h2>openSUSE Tumbleweed</h2>
+      <h3>Rolling release · selalu terbaru</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Rolling release</strong> — pembaruan terus-menerus tanpa rilis besar. <span class="id">Rolling release — continuous updates, no big-bang releases.</span></li>
+        <li>Aplikasi, kernel, dan driver terbaru lebih cepat tersedia. <span class="id">Latest apps, kernel, and drivers available sooner.</span></li>
+        <li>Cocok untuk desktop, pengembang, dan <strong>early adopters</strong>. <span class="id">Great for desktops, developers, and early adopters.</span></li>
+        <li><strong>Daily driver pembicara</strong> — used, tested, and loved. <span class="id">The speaker's daily driver — used, tested, and loved.</span></li>
+      </ul>
+    </section>
+
+    <!-- 11. At a glance -->
+    <section>
+      <span class="kicker">Release</span>
+      <h2>Leap 16.1 Sekilas</h2>
+      <h3>Leap 16.1 at a Glance</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>GA: 3 November 2026</strong> (selaras dengan SLES 16.1). <span class="id">GA November 3, 2026 (aligned with SLES 16.1).</span></li>
+        <li><strong>Mode Immutable pertama</strong> untuk Leap. <span class="id">First Immutable Mode for Leap.</span></li>
+        <li>Rangkaian pembaruan desktop, server, dan pengembang. <span class="id">A wave of desktop, server, and developer updates.</span></li>
+        <li>Installer modern <strong>Agama</strong>. <span class="id">The modern Agama installer.</span></li>
+      </ul>
+    </section>
+
+    <!-- 12. Immutable Mode -->
+    <section>
+      <span class="kicker">Headline Feature</span>
+      <h2>Mode Immutable</h2>
+      <h3>Immutable Mode</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Read-only root</strong> + pembaruan transaksional. <span class="id">Read-only root + transactional updates.</span></li>
+        <li><strong>Menggantikan Leap Micro</strong> (tidak ada Leap Micro 6.3 / 7.0). <span class="id">Replaces Leap Micro (no Leap Micro 6.3 or 7.0).</span></li>
+        <li>Ditargetkan untuk <strong>host container &amp; VM</strong>. <span class="id">Targeted at container &amp; VM hosts.</span></li>
+        <li>Pilih lewat installer; konfigurasi awal dengan <strong>Ignition</strong> / <strong>Combustion</strong>. <span class="id">Choose it in the installer; first-boot config with Ignition / Combustion.</span></li>
+      </ul>
+    </section>
+
+    <!-- 13. KDE -->
+    <section>
+      <span class="kicker">Desktop</span>
+      <h2>KDE Plasma</h2>
+      <h3>Lompatan terbesar · the biggest jump</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Plasma 6.6</strong> (naik dari 6.4) — dua rilis fitur Plasma. <span class="id">Plasma 6.6 (up from 6.4) — two Plasma feature releases.</span></li>
+        <li><strong>KDE Frameworks 6.25</strong> (dari 6.16) — sembilan rilis. <span class="id">KDE Frameworks 6.25 (from 6.16) — nine releases.</span></li>
+        <li><strong>Qt 6.11</strong> (dari 6.9). <span class="id">Qt 6.11 (from 6.9).</span></li>
+      </ul>
+    </section>
+
+    <!-- 14. GNOME & others -->
+    <section>
+      <span class="kicker">Desktop</span>
+      <h2>GNOME &amp; lainnya</h2>
+      <h3>GNOME &amp; others</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>GNOME 48.8</strong> — tetap di GNOME 48. <span class="id">GNOME 48.8 — stays on GNOME 48.</span></li>
+        <li><strong>LXQt 2.4</strong> (naik dari 2.2). <span class="id">LXQt 2.4 (up from 2.2).</span></li>
+        <li><strong>PipeWire 1.6.8</strong> untuk audio/video modern. <span class="id">PipeWire 1.6.8 for modern audio/video.</span></li>
+      </ul>
+    </section>
+
+    <!-- 15. Package table 1 -->
+    <section>
+      <span class="kicker">Package Updates</span>
+      <h2>Pembaruan Paket (16.0 → 16.1)</h2>
+      <table>
+        <thead><tr><th>Paket · Package</th><th>16.0</th><th>16.1</th></tr></thead>
+        <tbody>
+          <tr><td>KDE Plasma</td><td>6.4.2</td><td>6.6.4</td></tr>
+          <tr><td>KDE Frameworks</td><td>6.16.0</td><td>6.25.0</td></tr>
+          <tr><td>Qt</td><td>6.9.1</td><td>6.11.0</td></tr>
+          <tr><td>GNOME Shell</td><td>48.4</td><td>48.8</td></tr>
+          <tr><td>LibreOffice</td><td>25.2.5</td><td>26.2.5</td></tr>
+          <tr><td>PipeWire</td><td>1.4.6</td><td>1.6.8</td></tr>
+          <tr><td>NetworkManager</td><td>1.52.0</td><td>1.54.3</td></tr>
+          <tr><td>GRUB</td><td>2.12</td><td>2.14</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 16. Package table 2 -->
+    <section>
+      <span class="kicker">Server &amp; Developer</span>
+      <h2>Server &amp; Pengembang</h2>
+      <table>
+        <thead><tr><th>Paket · Package</th><th>16.0</th><th>16.1</th></tr></thead>
+        <tbody>
+          <tr><td>QEMU</td><td>10.0.13</td><td>11.0.3</td></tr>
+          <tr><td>Podman</td><td>5.4.2</td><td>5.8.2</td></tr>
+          <tr><td>LLVM</td><td>19</td><td>21</td></tr>
+          <tr><td>PHP</td><td>8.4.24</td><td>8.5.8</td></tr>
+          <tr><td>MariaDB</td><td>11.8.8</td><td>12.3.2</td></tr>
+          <tr><td>Samba</td><td>4.22.11</td><td>4.23.10</td></tr>
+          <tr><td>Git</td><td>2.51.0</td><td>2.53.0</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.4em; font-size:0.75em;"><strong>QEMU naik ke major baru, MariaDB ke seri 12, PHP ke 8.5.</strong> <span class="id">QEMU jumps to a new major, MariaDB to the 12 series, PHP to 8.5.</span></p>
+    </section>
+
+    <!-- 17. Lifecycle -->
+    <section>
+      <span class="kicker">Support</span>
+      <h2>Siklus Hidup &amp; Dukungan</h2>
+      <h3>Lifecycle &amp; Support</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>24 bulan</strong> dukungan komunitas. <span class="id">24 months of community support.</span></li>
+        <li>Rilis <strong>selaras dengan SLES 16.1</strong> → pembaruan maintenance mengalir langsung ke Leap. <span class="id">Released in sync with SLES 16.1 → maintenance updates flow directly to Leap.</span></li>
+        <li>Tidak ada jeda antara rilis dan pembaruan pertama. <span class="id">No gap between release and first updates.</span></li>
+      </ul>
+    </section>
+
+    <!-- 18. Architectures -->
+    <section>
+      <span class="kicker">Platforms</span>
+      <h2>Arsitektur &amp; Kebutuhan Sistem</h2>
+      <h3>Architectures &amp; System Requirements</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <p>Arsitektur · <span class="id">architectures</span>:</p>
+      <p><span class="badge">x86_64 (v2+)</span> <span class="badge">aarch64</span> <span class="badge">ppc64le</span> <span class="badge">s390x</span></p>
+      <ul>
+        <li>Prosesor dual-core 2 GHz, minimal <strong>x86-64-v2</strong> (32-bit <code>ia32</code> nonaktif default). <span class="id">Dual-core 2 GHz CPU, minimum x86-64-v2 (legacy 32-bit ia32 disabled by default).</span></li>
+        <li>RAM 2 GB (+ beban kerja) &amp; Disk 40 GB+. <span class="id">2 GB RAM (+ workload) &amp; 40 GB+ disk.</span></li>
+        <li>Port DVD / USB untuk media instalasi. <span class="id">DVD / USB port for installation media.</span></li>
+      </ul>
+    </section>
+
+    <!-- 19. Download -->
+    <section>
+      <span class="kicker">Install</span>
+      <h2>Cara Mendapatkan &amp; Instal</h2>
+      <h3>Getting &amp; Installing</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li>Unduh dari <strong>get.opensuse.org/leap/16.1</strong>. <span class="id">Download from get.opensuse.org/leap/16.1.</span></li>
+        <li><strong>Offline image</strong> (~4.2 GiB) — direkomendasikan. <span class="id">Recommended.</span></li>
+        <li><strong>Network image</strong> (~739 MiB) — hemat bandwidth. <span class="id">Bandwidth-friendly.</span></li>
+        <li><strong>Immutable self-install</strong>, Minimal VM, dan OEM images. <span class="id">Also Minimal VM and OEM images.</span></li>
+        <li>Verifikasi dengan <strong>checksum</strong> &amp; <strong>GPG signature</strong>. <span class="id">Verify with checksum &amp; GPG signature.</span></li>
+      </ul>
+    </section>
+
+    <!-- 20. Indonesia Local Mirrors -->
+    <section>
+      <span class="kicker">Install · Mirror Lokal</span>
+      <h2>Mirror ISO Lokal Indonesia</h2>
+      <h3>Indonesian local servers for openSUSE Leap 16.1 ISOs</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <table>
+        <thead><tr><th>Penyedia · Provider</th><th>Lokasi · Location</th><th>URL Mirror</th></tr></thead>
+        <tbody>
+          <tr><td>Komunitas openSUSE-ID</td><td>Jakarta</td><td><a href="https://download.opensuse.id/distribution/leap/16.1/">https://download.opensuse.id/distribution/leap/16.1/</a></td></tr>
+          <tr><td>KLAS (Arek Suroboyo)</td><td>Surabaya</td><td><a href="https://buaya.klas.or.id/opensuse/distribution/leap/16.1/">https://buaya.klas.or.id/opensuse/distribution/leap/16.1/</a></td></tr>
+          <tr><td>Biznet Gio Cloud</td><td>Indonesia</td><td><a href="https://mirror.biznetgio.com/opensuse/">https://mirror.biznetgio.com/opensuse/</a></td></tr>
+          <tr><td>Universitas Gadjah Mada</td><td>Yogyakarta</td><td><a href="https://repo.ugm.ac.id/iso/opensuse/">https://repo.ugm.ac.id/iso/opensuse/</a></td></tr>
+          <tr><td>UDINUS (Pinguin)</td><td>Semarang</td><td><a href="https://pinguin.dinus.ac.id/iso/opensuse/">https://pinguin.dinus.ac.id/iso/opensuse/</a></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.5em; font-size:0.75em;"><strong>MirrorCache otomatis memilih rute terdekat lewat <code>get.opensuse.org/leap/16.1</code> — daftar lengkap di <code>mirrors.opensuse.org</code>.</strong> <span class="id" style="display:block; margin-top:0.2em;">MirrorCache auto-routes to the nearest mirror via get.opensuse.org/leap/16.1 — full list at mirrors.opensuse.org.</span></p>
+    </section>
+
+    <!-- 21. Upgrade -->
+    <section>
+      <span class="kicker">Upgrade</span>
+      <h2>Migrasi dari Leap 16.0</h2>
+      <h3>Upgrading from Leap 16.0</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li>Gunakan <code>opensuse-migration-tool</code> (direkomendasikan) dari sistem yang berjalan. <span class="id">Use opensuse-migration-tool (recommended) from the running system.</span></li>
+        <li>Atau <strong>Online Upgrade</strong> dengan <code>zypper</code> (upgrade offline DVD/USB tidak tersedia di Agama). <span class="id">Or Online Upgrade with zypper (offline DVD/USB upgrade is removed in Agama).</span></li>
+        <li>Petunjuk: <strong>en.opensuse.org/SDB:System_upgrade</strong>. <span class="id">Guide at en.opensuse.org/SDB:System_upgrade.</span></li>
+      </ul>
+    </section>
+
+    <!-- 22. Get involved -->
+    <section>
+      <span class="kicker">Community</span>
+      <h2>Ikut Berkontribusi</h2>
+      <h3>Get Involved</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>Coba Leap 16.1</strong> dan laporkan bug ke Bugzilla. <span class="id">Try Leap 16.1 and report bugs to Bugzilla.</span></li>
+        <li>Bantu <strong>terjemahan</strong>, <strong>dokumentasi</strong>, <strong>paket</strong> (OBS), dan <strong>acara</strong>. <span class="id">Help with translation, documentation, packaging (OBS), and events.</span></li>
+        <li>Dapatkan <strong>openSUSE Kudos</strong> badge. <span class="id">Earn an openSUSE Kudos badge.</span></li>
+      </ul>
+    </section>
+
+    <!-- 23. Install fest -->
+    <section>
+      <span class="kicker">Install Fest</span>
+      <h2>Install Fest!</h2>
+      <h3>Sesi instalasi bersama · group install session</h3>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li>Bawa laptop, kita <strong>install bareng</strong> Leap 16.1. <span class="id">Bring your laptop — let's install Leap 16.1 together.</span></li>
+        <li>Coba <strong>Immutable Mode</strong> atau desktop favoritmu. <span class="id">Try Immutable Mode or your favourite desktop.</span></li>
+        <li>Butuh bantuan? Tanya komunitas. <span class="id">Need help? Ask the community.</span></li>
+      </ul>
+    </section>
+
+    <!-- 24. Get in Touch -->
+    <section>
+      <span class="kicker">Contact</span>
+      <h2>Kontak · Get in Touch</h2>
+      <div class="greenbar" style="margin-left:0;"></div>
+      <ul>
+        <li><strong>GitHub</strong> — <a href="https://github.com/didietap">github.com/didietap</a></li>
+        <li><strong>LinkedIn</strong> — <a href="https://www.linkedin.com/in/didiet-a-pambudiono">linkedin.com/in/didiet-a-pambudiono</a></li>
+        <li><strong>Email</strong> — pambudiono@opensuse.org</li>
+        <li><strong>Telegram</strong> — <a href="https://t.me/didiet_ap">@didiet_ap</a></li>
+      </ul>
+      <p class="id" style="margin-top:0.4em;">Mohon perkenalkan diri saat pertama kali menghubungi. · Please introduce yourself the first time you contact me.</p>
+    </section>
+
+    <!-- 25. Thanks -->
+    <section class="title-slide" data-background="linear-gradient(135deg, #2f7a3a 0%, #1d5b46 55%, #173F4F 100%)">
+      <h1>Terima Kasih</h1>
+      <h2>Thank You · Q&amp;A</h2>
+      <div class="greenbar" style="background:#73BA25;"></div>
+      <p style="font-size:0.9em;"><strong style="color:#fff;">openSUSE Leap 16.1</strong> — Stabil, Bebas, dan Siap.</p>
+      <p class="id" style="color:#dff0cb;">Stable, free, and ready.</p>
+      <p style="margin-top:0.3em;"><strong style="color:#fff;">Didiet Agus Pambudiono</strong> <span class="id" style="color:#dff0cb;">· SRE / DevOps Engineer</span></p>
+      <p class="eventline">get.opensuse.org · news.opensuse.org · KLuB, openSUSE-ID</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    controls: true,
+    progress: true,
+    center: true,
+    width: 1280,
+    height: 720,
+    margin: 0.08
+  });
+</script>
+</body>
+</html>

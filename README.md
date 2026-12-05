@@ -32,10 +32,12 @@ highlights.
   npx @marp-team/marp-cli openSUSE-Leap-16.1-Release-Party.md -o deck.pdf
   ```
 
-## Customise
+## Event
 
-Fill in the placeholders on the title slide and the closing slide:
-`[Venue]`, `[Date]`, `[Time]`, `[Community / contact]`.
+- **Venue:** Garuda Spark Innovation Hub Bandung
+- **Date:** Dec 5, 2026
+- **Time:** 01.00PM - 05.00PM (GMT +7)
+- **Organizer:** KLuB, openSUSE-ID
 
 ## Presenter
 
